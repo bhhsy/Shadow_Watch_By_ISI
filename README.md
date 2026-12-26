@@ -1,4 +1,4 @@
-# Shadow Watch — Shadow_Watch_By_ISI
+# Shadow_Watch_By_ISI
 
 **Independent, free, open-source public-interest cybersecurity monitoring.**
 
