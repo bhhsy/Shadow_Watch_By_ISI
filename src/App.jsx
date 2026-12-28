@@ -126,7 +126,7 @@ export default function App() {
             <h3>{item.shortDescription || 'No description supplied by source'}</h3>
             <div className="vendor-line">{item.vendorProject || 'Unknown vendor'} <span>/</span> {item.product || 'Product unspecified'}</div>
             <div className="card-bottom"><span>Added {formatDate(item.dateAdded)}</span><span>CISA due {formatDate(item.dueDate)}</span><ExternalLink href={`https://nvd.nist.gov/vuln/detail/${encodeURIComponent(item.cveID)}`}>NVD details ↗</ExternalLink></div>
-            {item.knownRansomwareCampaignUse && <div className="ransomware-note">CISA source flags known ransomware campaign use</div>}
+            {item.knownRansomwareCampaignUse === 'Known' && <div className="ransomware-note">CISA source flags known ransomware campaign use</div>}
           </article>)}
         </div>
         {filtered.length === 0 && <div className="notice">No matching vulnerabilities. Try a different keyword or vendor.</div>}
