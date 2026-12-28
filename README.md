@@ -53,7 +53,7 @@ The project is configured for GitHub Pages at:
 
 **https://bhhsy.github.io/Shadow_Watch_By_ISI/**
 
-The first automated deployment is being built by GitHub Actions. The URL becomes publicly available after that deployment succeeds and Pages is enabled for the repository. Every push to `main` runs tests and a production build, then deploys the site to GitHub Pages. Pull requests run tests and a build but do not publish the production site. The first deployment may require GitHub Pages to be enabled with **Settings → Pages → Build and deployment → GitHub Actions** if the workflow cannot enable it automatically.
+The workflow includes a step to enable GitHub Pages automatically. The URL becomes publicly available after the first deployment succeeds. Every push to `main` runs tests and a production build, then deploys the site to GitHub Pages. Pull requests run tests and a build but do not publish the production site. The first deployment may require GitHub Pages to be enabled with **Settings → Pages → Build and deployment → GitHub Actions** if the workflow cannot enable it automatically.
 
 ## Run locally
 
