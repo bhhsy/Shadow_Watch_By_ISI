@@ -107,7 +107,7 @@ export default function App() {
         <button className="refresh" onClick={() => loadFeed()} disabled={status === 'loading'}>{status === 'loading' ? 'Loading…' : '↻ Refresh catalog'}</button>
       </div>
       <p className="section-copy">CISA’s Known Exploited Vulnerabilities (KEV) catalog identifies vulnerabilities with evidence of exploitation in the wild. It is a global public dataset—not a Pakistan-specific incident feed. A listing alone does not prove that a particular device or organization is affected.</p>
-      <div className="source-meta"><span>Catalog version: {catalog?.catalogVersion || '—'}</span><span>Last checked: {lastChecked ? lastChecked.toLocaleString() : 'Waiting for source…'}</span><span>Auto-refresh: every 30 minutes</span></div>
+      <div className="source-meta"><span>Catalog version: {catalog?.catalogVersion || '—'}</span><span>Last checked: {lastChecked ? lastChecked.toLocaleString() : 'Waiting for source…'}</span><span>Auto-refreshes every 30 minutes</span></div>
 
       <div className="filters">
         <label className="search"><span aria-hidden="true">⌕</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search CVE, vendor, product, description…" aria-label="Search vulnerabilities" /></label>
