@@ -1,5 +1,4 @@
 <!-- Shadow Watch README | Green terminal theme -->
-
 <div align="center">
 
 <pre>
@@ -12,151 +11,126 @@
                  S H A D O W   W A T C H
 </pre>
 
-# <span style="color:#00ff66">SHADOW WATCH</span>
-
-### <span style="color:#00cc55">PUBLIC CYBER THREAT MONITOR</span>
-
+# SHADOW WATCH
+### PUBLIC CYBERSECURITY AWARENESS DASHBOARD
 **See the threats. Understand the risk.**
 
-[![Status](https://img.shields.io/badge/STATUS-MVP-00cc55?style=for-the-badge&labelColor=07140b)](https://github.com/bhhsy/Shadow_Watch_By_ISI)
-[![License](https://img.shields.io/badge/LICENSE-MIT-00cc55?style=for-the-badge&labelColor=07140b)](LICENSE)
-[![Open Source](https://img.shields.io/badge/OPEN-SOURCE-00cc55?style=for-the-badge&labelColor=07140b)](https://github.com/bhhsy/Shadow_Watch_By_ISI)
+[![Build and deploy](https://github.com/bhhsy/Shadow_Watch_By_ISI/actions/workflows/deploy.yml/badge.svg)](https://github.com/bhhsy/Shadow_Watch_By_ISI/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-00cc55.svg)](LICENSE)
+[![Open Source](https://img.shields.io/badge/Open%20Source-Yes-00cc55.svg)](https://github.com/bhhsy/Shadow_Watch_By_ISI)
 
-[**Launch repository**](https://github.com/bhhsy/Shadow_Watch_By_ISI) · [**Report a bug**](https://github.com/bhhsy/Shadow_Watch_By_ISI/issues)
+[**Open live dashboard**](https://bhhsy.github.io/Shadow_Watch_By_ISI/) · [Repository](https://github.com/bhhsy/Shadow_Watch_By_ISI) · [Report a bug](https://github.com/bhhsy/Shadow_Watch_By_ISI/issues)
 
 </div>
 
 ---
 
-> `[ SYSTEM ONLINE ]`  
 > `[ MODE: PUBLIC CYBERSECURITY AWARENESS ]`  
 > `[ ACCESS: OPEN ]`  
 > `[ DATA POLICY: PUBLIC SOURCES ONLY ]`
 
-## ▌01 — MISSION
+## Mission
 
-Shadow Watch is an **independent, free, open-source public-interest project**. It helps people in Pakistan and around the world understand publicly disclosed cybersecurity risks through source-linked information and plain-language explanations.
+Shadow Watch is an independent, free, open-source public-interest project. It helps people in Pakistan and around the world find, search, and understand publicly disclosed cybersecurity risks. It is designed to connect users to original sources and encourage safe defensive action.
 
-Our goal is simple: make useful cyber-threat information easier to find, verify, and understand.
+## What the dashboard does
 
-## ▌02 — LIVE DASHBOARD
+- Loads the public **CISA Known Exploited Vulnerabilities (KEV)** catalog.
+- Searches CVE identifiers, vendors, products, and descriptions.
+- Filters records by vendor and sorts newest additions first.
+- Shows catalog release/version details and the last successful refresh.
+- Refreshes the source automatically every 30 minutes.
+- Provides copyable CVE identifiers and direct NIST NVD references.
+- Includes pagination, mobile-friendly layout, keyboard focus styles, and accessible status messages.
+- Includes plain-language guidance for verifying advisories and prioritizing remediation.
+- Runs automated tests and builds/deploys through GitHub Actions.
 
-The current MVP connects to the **CISA Known Exploited Vulnerabilities (KEV)** public catalog.
+**Important:** CISA KEV is a global catalog, not a Pakistan-specific incident feed. A listing does not prove a particular device or organization is affected. Confirm affected versions with the vendor's advisory and your own IT/security team.
 
-| Capability | Current status |
-|:--|:--:|
-| Public CISA KEV feed | 🟢 Implemented |
-| Search by CVE, vendor, product, description | 🟢 Implemented |
-| Vendor filtering | 🟢 Implemented |
-| Newest-first sorting | 🟢 Implemented |
-| NIST NVD detail links | 🟢 Implemented |
-| Pakistan-focused public advisories | 🟡 Planned |
-| Public scam and phishing alerts | 🟡 Planned |
-| Confidence and source-verification labels | 🟡 Planned |
+## Live deployment
 
-**Important:** CISA KEV is a global catalog, not a Pakistan-specific incident feed. A catalog entry does not by itself mean that a particular device or organization is affected.
+The project is configured for GitHub Pages:
 
-## ▌03 — SCREEN / INTERFACE
+**https://bhhsy.github.io/Shadow_Watch_By_ISI/**
 
-The application uses a dark, responsive interface with green-accented status styling. The dashboard currently displays:
+Every push to `main` runs tests and a production build, then deploys the site to GitHub Pages. Pull requests run tests and a build but do not publish the production site. The first deployment may require GitHub Pages to be enabled with **Settings → Pages → Build and deployment → GitHub Actions** if the workflow cannot enable it automatically.
 
-- Vulnerability identifiers (CVE)
-- Public descriptions
-- Vendor and affected product
-- Catalog addition and remediation due dates
-- Links to the NIST National Vulnerability Database
+## Run locally
 
-## ▌04 — QUICK START
-
-### Requirements
-- Node.js 18 or newer
-- npm
-
-### Install and run
+Requirements: Node.js 18+ and npm.
 
 ```bash
-# Clone the repository
 git clone https://github.com/bhhsy/Shadow_Watch_By_ISI.git
-
-# Enter the project folder
 cd Shadow_Watch_By_ISI
-
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
 ```
 
-### Production build
+Run checks and create a production build:
 
 ```bash
+npm test
 npm run build
 npm run preview
 ```
 
-## ▌05 — DATA SOURCES
-
-We prioritize original, public sources. The first release uses:
+## Public data sources
 
 | Source | Purpose |
-|:--|:--|
-| [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Known exploited vulnerability records |
-| [CISA KEV JSON Feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) | Machine-readable catalog data |
-| [NIST NVD](https://nvd.nist.gov/) | Public vulnerability detail pages |
+|---|---|
+| [CISA KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Vulnerabilities known to have been exploited |
+| [CISA JSON feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) | Machine-readable catalog data |
+| [NIST NVD](https://nvd.nist.gov/) | Public CVE detail records |
 
-The browser may be unable to retrieve the feed if the source is temporarily unavailable or blocks cross-origin requests. A server-side proxy may be added if needed.
+The feed is retrieved directly by the user's browser. Availability depends on the source service and its cross-origin access policy. If the feed is unavailable, the dashboard displays an error and provides the official catalog link; it does not fabricate or substitute alert data.
 
-## ▌06 — PRINCIPLES & SAFETY
+## How people can use it
 
-```text
-[ ALLOWED ]
-+ Public, lawfully accessible security advisories
-+ Responsible vulnerability awareness
-+ Source-linked threat explanations
-+ Defensive education and prevention
+1. Search for the products and vendors they rely on.
+2. Open the NIST record and vendor advisory for an identified CVE.
+3. Confirm whether their installed product/version is affected.
+4. Ask an authorized administrator or security professional to assess exposure and apply vendor-approved updates.
+5. Learn about the importance of timely patching and trusted information sources.
 
-[ NOT ALLOWED ]
-- Unauthorized access or scanning of third-party systems
-- Exploitation, disruption, or credential attacks
-- Stolen credentials or private personal information
-- Publishing unverified accusations as facts
-```
+## Safety and privacy
 
-Every alert should link to its original source. Confirmed facts must be distinguished from analysis, and uncertainty should be visible.
+- Uses public, lawfully accessible advisory information.
+- Does not scan networks, probe devices, or test vulnerabilities.
+- Does not collect credentials, private personal data, or victim information.
+- Does not provide exploit instructions or unauthorized access functionality.
+- Does not claim that every listed vulnerability affects every user.
+- Links to original publishers and distinguishes source facts from user interpretation.
 
-## ▌07 — ROADMAP
+## Roadmap
 
-- [x] Create the React + Vite MVP
-- [x] Connect the public CISA KEV feed
-- [x] Add search and vendor filtering
-- [x] Add source links and responsive layout
-- [ ] Add official vendor and national CERT advisories
-- [ ] Add verified public scam and phishing notices
-- [ ] Add severity, confidence, and source timestamps
-- [ ] Add plain-language explainers
-- [ ] Add privacy-respecting alert subscriptions
-- [ ] Add automated tests and deployment guide
+- [x] React + Vite dashboard
+- [x] CISA KEV live data integration
+- [x] Search, vendor filtering, and newest-first sorting
+- [x] Pagination, refresh status, and source references
+- [x] Responsive green terminal UI and accessibility basics
+- [x] Automated utility tests and GitHub Actions build/deploy workflow
+- [ ] Add additional official vendor and national CERT advisories
+- [ ] Add source verification and confidence labels
+- [ ] Add plain-language vulnerability explainers
+- [ ] Add optional, privacy-respecting alert subscriptions
 
-## ▌08 — CONTRIBUTING
+## Contributing
 
-Contributions are welcome. Please open an issue before proposing major changes. For security-related reports, include public source links and avoid sharing secrets, credentials, or personal data.
+Open an issue for bugs or feature proposals. Contributions should cite trustworthy public sources, avoid exposing secrets or personal data, and remain focused on defensive education. Never submit credentials, private logs, or information obtained without authorization.
 
-## ▌09 — DISCLAIMER
+## Disclaimer
 
 **Shadow Watch is an independent community project.** The repository name is a project identifier only. This project is **not an official system of Pakistan's Inter-Services Intelligence (ISI), the Government of Pakistan, or any other government or intelligence agency**, and it is not affiliated with or endorsed by them.
 
-This platform is for public awareness and defensive education. It does not provide classified information, conduct intelligence operations, or access private systems.
+The dashboard is for public awareness and defensive education. It does not provide classified information, conduct intelligence operations, or access private systems.
 
-## ▌10 — LICENSE
+## License
 
 Released under the [MIT License](LICENSE).
 
----
-
 <div align="center">
 
-**<span style="color:#00ff66">SHADOW WATCH</span> · OPEN SOURCE · PUBLIC AWARENESS**
+**SHADOW WATCH · OPEN SOURCE · PUBLIC AWARENESS**
 
 <sub>Built for a safer, more informed digital world. 🇵🇰</sub>
 
